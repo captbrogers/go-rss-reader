@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>Dumb RSS Reader</title>
+
+        <!-- Font preloads (should be done for each font file) -->
+        <link href="/fonts/Actor/Actor-Regular.woff2" rel="preload" as="font" type="font/woff2" crossorigin="anonymous">
+
+        <!-- CSS -->
+        <link href="/css/reset.css" rel="stylesheet" media="screen">
+        <link href="/css/app.css" rel="stylesheet" media="screen">
+
+        <!-- JS that must be executed before the document is loaded -->
+        <script>
+          (function () {
+            try {
+              var mql = window.matchMedia("(prefers-color-scheme: dark)");
+              var stored = localStorage.getItem("theme"); // "dark" | "light" | null
+              var isDark = stored === "dark" || (stored === null && mql.matches);
+
+              var applyTheme = function (dark) {
+                document.documentElement.classList.toggle("dark", dark);
+                document.documentElement.style.colorScheme = dark ? "dark" : "light";
+              };
+
+              applyTheme(isDark);
+
+              mql.addEventListener("change", function (e) {
+                if (!localStorage.getItem("theme")) applyTheme(e.matches);
+              });
+            } catch (e) { /* localStorage/matchMedia unavailable — falls back to default (light) styling */} 
+          })();
+        </script>
+    </head>
+    <body>
+        <div class="pageContainer">
+            <header>Your Header Here</header>
+            <main>
+                <div class="">
+                    
+                </div>
+            </main>
+            <footer>Your Footer Here</footer>
+        </div>
+    </body>
+</html>

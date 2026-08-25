@@ -1,0 +1,1 @@
+(function(e,t){typeof exports==`object`&&typeof module<`u`?module.exports=t(require("vue")):typeof define==`function`&&define.amd?define([`vue`],t):(e=typeof globalThis<`u`?globalThis:e||self,e.App=t(e.Vue))})(this,function(e){return{__name:`App`,setup(t){return(t,n)=>((0,e.openBlock)(),(0,e.createElementBlock)(`div`))}}});

@@ -1,0 +1,30 @@
+@font-face {
+	font-family: Actor;
+	src: url('/fonts/Actor/Actor.woff2') format('woff2');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+
+body {
+	font-family: Actor, "Helvetica Neue", Aria, sans-serif;
+	min-height: 100vh;
+}
+
+.pageContainer {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: minmax(45px, 85px) 1fr max-content;
+	gap: 0px 0px;
+	grid-template-areas:
+		"."
+		"."
+		"."
+	;
+	height: 100vh;
+}
+
+.pageContainer footer {
+	padding: 2em;
+}
